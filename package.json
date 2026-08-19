@@ -1,0 +1,24 @@
+{
+  "name": "avaliacaowebservice",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/gabiipinheiro77/AvaliacaoWebService#readme",
+  "bugs": {
+    "url": "https://github.com/gabiipinheiro77/AvaliacaoWebService/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabiipinheiro77/AvaliacaoWebService.git"
+  },
+  "license": "ISC",
+  "author": "Gabriela",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "dev":"node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
