@@ -1,6 +1,10 @@
-import express from 'express'
+import express from "express";
+import swagger from "./swagger.js";
+import swaggerSpec from "swagger-ui-express";
 
 const app = express();
+
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use(express.json());
 
@@ -45,13 +49,49 @@ const livros =[
 
 
 ]
+
+/**
+ * @openapi
+ * /produtos/{id}:
+ *   get:
+ *     summary: Busca um produto pelo id
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Produto encontrado
+ *       404:
+ *         description: Produto não encontrado
+ */
+
 app.get('/livros/:id', (req, res) => {
-const livro = livros.find(p => p.id === Number(req.params.id))
+const livro = livros.find((p) => p.id === Number(req.params.id))
 
 if (!livro) return res.status(404).json({ erro: 'Produto não encontrado' });
 
 res.status(200).json(livros);
 });
+
+/**
+ * @openapi
+ * /livros:
+ *   get:
+ *     summary: Busca livros pelo nome
+ *     parameters:
+ *       - in: query
+ *         name: nome
+ *         required: false
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Lista de livros encontrada
+ */
+
 
 app.get('/livros', (req, res) => {
 const { nome } = req.query;
@@ -63,6 +103,29 @@ const resultado = nome
 
 res.status(200).json(resultado)
 })
+
+/**
+ * @openapi
+ * /livros:
+ *   post:
+ *     summary: Cadastra um novo livro
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - nome
+ *             properties:
+ *               nome:
+ *                 type: string
+ *                 example: Dom Casmurro
+ *     responses:
+ *       201:
+ *         description: Livro cadastrado com sucesso
+ */
+
 
 app.post('/livros', (req, res) => {
 const novoLivro = { id: livros.length + 1, nome: req.body.nome }
